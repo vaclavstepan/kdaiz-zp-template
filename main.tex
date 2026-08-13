@@ -1,4 +1,11 @@
-% Finální výstup
+% Přístupnost, dle https://docs.overleaf.com/writing-and-editing/creating-accessible-pdfs
+% Change lang value to en-US or as needed
+\DocumentMetadata{tagging=on,
+    tagging-setup={math/setup=mathml-SE},
+    pdfstandard=ua-2,
+    lang=cs
+}
+
 \documentclass[11pt]{report}
 \usepackage[a4paper]{geometry}
 
@@ -13,7 +20,8 @@
 \usepackage{multirow}
 \usepackage[unicode]{hyperref}
 \usepackage{graphicx}
-% Images are in img subdir of dir containing main.tex
+
+% Obrázky nemusíte dávat s cestou, dáte-li je sem:
 \graphicspath{ {./img/} }
 
 
@@ -24,7 +32,7 @@
 \usepackage{footmisc} 
 \usepackage{array}
 \usepackage{amsmath}
-\usepackage{indentfirst}
+\usepackage{unicode-math}
 \usepackage{caption} 
 \usepackage{booktabs}
 \usepackage{tabularx}
@@ -89,7 +97,7 @@
 \newcommand{\vedouci}{Ing. A B, Ph.D.}      
 \newcommand{\konzultant}{Ing. X Y, Ph.D.}
 \newcommand{\pracoviste}{KDAIZ FJFI ČVUT v Praze, Břehová 7, 115\,19, Praha~1} 
-\newcommand{\pracovistek}{ODZ ÚJF AV~ČR, v.\,v.\,i., Na~Truhlářce~39/64, 180\,00 Praha~8} 
+\newcommand{\pracovistek}{KDAIZ FJFI ČVUT v Praze, Břehová 7, 115\,19, Praha~1} 
 \newcommand{\klicova}{klíčová slova v češtině, oddělená čárkou}
 \newcommand{\keywords}{comma separated list of keywords in English}
      
@@ -109,7 +117,8 @@ Abstrakt v češtině. Krátký textový souhrn práce bez odkazů na literaturu
   pdfsubject = {\typprace, KDAIZ FJFI ČVUT v Praze}
 }
 
-\usepackage{xevlna}
+% \usepackage{xevlna}
+\usepackage{luavlna}
 
 \title{\nazevcz}
 \begin{document}
