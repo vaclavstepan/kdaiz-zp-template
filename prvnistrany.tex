@@ -1,56 +1,90 @@
 \thispagestyle{empty}
 
+% Titulní list podle MP ČVUT V05 čl. 11.2 a): název v jazyce práce (případně podnázev),
+% autor, druh práce, rok vytvoření, ČVUT, fakulta, katedra, logo, vedoucí práce,
+% studijní program a specializace. U práce psané anglicky je vše anglicky.
+
 \vspace*{-10mm}
 
 \begin{center}
+\ifanglicky
+    {\Large \bf \MakeUppercase{\cvuten}\\[1.5ex] \fjfien}\\
+    \vspace{3mm}
+
+    {\large \bf \kdaizen}\\
+\else
     {\Large \bf \MakeUppercase{\cvut}\\[1.5ex] \fjfi}\\
     \vspace{3mm}
-    
+
     {\large \bf \kdaiz}\\
-     \vspace{2mm}  
-%    {\bf Obor: \obor}\\
-   
+\fi
+     \vspace{2mm}
+
    \vspace{0mm}
 
 \begin{figure}[h]
 \begin{center}
-	\includegraphics[scale=1.5]{cvut.jpg}
+	\includegraphics[scale=1.5,alt={Logo ČVUT}]{cvut.jpg}
 \end{center}
 \end{figure}
 
     \vspace{5mm}
 
-%   {\LARGE \bf \nazevcz\vspace{8mm}\par  \Large \nazeven}
-
    \vspace{0mm}
-   {\Huge\textbf{\MakeUppercase{\typprace}}}
+   {\Huge\textbf{\MakeUppercase{\ifanglicky\typpraceen\else\typprace\fi}}}
 
    \vspace{15mm}
-   {\Large \textbf{\nazevcz}}
-   
+   {\Large \textbf{\nazevprace}}
+   \ifdefempty{\podnazev}{}{%
+     \par\vspace{4mm}
+     {\large \podnazev}}
+
 \end{center}
 
    \vfill
    {\large
+\ifanglicky
+    \begin{tabular}{ll}
+    Author: & \autor\\
+    Supervisor: & \vedouci\\
+    \ifdefempty{\konzultant}{}{Consultant: & \konzultant\\}
+    Study programme: & \studijniprogramen\\
+    \ifdefempty{\specializaceen}{}{Specialisation: & \specializaceen\\}
+    \ifdefempty{\akademickyrok}{}{Academic year: & \akademickyrok\\}
+    Year: & \rok
+    \end{tabular}
+\else
     \begin{tabular}{ll}
     Autor: & \autor\\
-    Vedoucí: & \vedouci\\
-    Konzultant: & \konzultant\\
-    Akademický rok: & \rok
+    Vedoucí práce: & \vedouci\\
+    \ifdefempty{\konzultant}{}{Konzultant: & \konzultant\\}
+    Studijní program: & \studijniprogram\\
+    \ifdefempty{\specializace}{}{Specializace: & \specializace\\}
+    \ifdefempty{\akademickyrok}{}{Akademický rok: & \akademickyrok\\}
+    Rok: & \rok
     \end{tabular}
+\fi
    }
-% \end{center}
 
-\thispagestyle{empty} 
+\thispagestyle{empty}
 
 \noindent
-% Soubor zadani bude třeba nahradit tím podepsaným
+% Zadání práce stáhněte z KOS a uložte jako zadani.pdf. Stačí prostá kopie,
+% elektronické podpisy nemusí být viditelné (MP ČVUT V05 čl. 3.11).
+% U výzkumného úkolu se zadání nevytváří v KOS; vložte zadání ze sekretariátu,
+% nebo tento řádek zakomentujte.
 \includepdf[pages=-]{zadani.pdf}
 
-\newpage 
-\thispagestyle{empty}  
+% Byl-li vám schválen změnový formulář, vložte jeho prostou kopii hned za zadání
+% (MP ČVUT V05 čl. 3.8 a 3.11):
+%\includepdf[pages=-]{zmenovy-formular.pdf}
 
-% Prohlášení si vygenerujete v KOSu
+\newpage
+\thispagestyle{empty}
+
+% Prohlášení o samostatném zpracování a použití nástrojů umělé inteligence vyplníte
+% a podepíšete v KOS, odtud ho stáhnete jako prohlaseni.pdf (MP ČVUT V05 čl. 5.3 a 11.2 c).
+% U výzkumného úkolu je prohlášení nepovinné.
 \newpage
 \thispagestyle{empty}
 \includepdf[pages=-]{prohlaseni.pdf}
@@ -62,33 +96,34 @@
 ~
 \vfill
 
-{\bf \noindent Poděkování} 
+{\bf \noindent Poděkování}
 
-\vspace{0.5cm} 
+\vspace{0.5cm}
 \noindent Ráda bych poděkoval/a\dots
 
 Tento výzkum byl podpořen \dots
 
 \begin{flushright}
 \autor
-\end{flushright} 
+\end{flushright}
 
 \newpage
 \thispagestyle{empty}
 
 \begingroup
 \newlength{\leftcolwidth}
-\settowidth{\leftcolwidth}{Vedoucí práce:}
+\settowidth{\leftcolwidth}{\textit{Studijní program:}}
 
 \begingroup
 \renewcommand{\arraystretch}{1.5}
 \begin{tabularx}{\textwidth}{>{\raggedleft\arraybackslash}p{\leftcolwidth} >{\raggedright\arraybackslash}X}
 \textit{Název práce:}     & \textbf{\nazevcz} \\
 \textit{Autor:}           & \autor \\
-\textit{Obor:}            & \obor \\
+\textit{Studijní program:} & \studijniprogram \\
+\ifdefempty{\specializace}{}{\textit{Specializace:} & \specializace \\}
 \textit{Druh práce:}      & \typprace \\
 \textit{Vedoucí práce:}   & \vedouci, \pracoviste \\
-\textit{Konzultant:}      & \konzultant, \pracovistek \\
+\ifdefempty{\konzultant}{}{\textit{Konzultant:} & \konzultant, \pracovistek \\}
 \textit{Klíčová slova:}   & \klicova \\
 \textit{Abstrakt:}        & \abstrCZ
 \end{tabularx}

@@ -1,5 +1,6 @@
 % Přístupnost, dle https://docs.overleaf.com/writing-and-editing/creating-accessible-pdfs
 % Change lang value to en-US or as needed
+% (pro práci psanou anglicky nastavte lang=en; s en-US by biblatex nenašel anglické texty stylu iso-numeric)
 \DocumentMetadata{tagging=on,
     tagging-setup={math/setup=mathml-SE},
     pdfstandard=ua-2,
@@ -13,8 +14,12 @@
 %\documentclass{report}
 %\usepackage[a5paper, margin=0.5cm]{geometry}
 
-% Note: Compile with xelatex
+% Překládejte LuaLaTeXem: lualatex main (+ biber main), nebo jednodušeji latexmk -lualatex main.
+% XeLaTeX ani pdfLaTeX nepoužívejte: balíček luavlna (nezlomitelné mezery za předložkami)
+% funguje jen v LuaLaTeXu a tagování pro přístupnost (PDF/UA) vyžaduje LuaLaTeX.
 
+% Hlavní jazyk dokumentu je ten poslední. Pro práci psanou anglicky použijte [czech,english],
+% nahoře v \DocumentMetadata nastavte lang=en a níže odkomentujte \anglickytrue.
 \usepackage[english,czech]{babel} 
 \usepackage[utf8]{inputenc} 
 \usepackage{multirow}
@@ -83,18 +88,48 @@
 \fi
 % Použití makra pro psaní českých uvozovek: \uv{text uvnitř uvozovek}
 
+% Jazyk práce. Pro práci psanou anglicky odkomentujte \anglickytrue: titulní strana
+% pak bude anglicky (MP ČVUT V05 čl. 11.2 a). Český i anglický abstrakt zůstávají povinné.
+\newif\ifanglicky
+%\anglickytrue
+
 \newcommand{\cvut}{České vysoké učení technické v~Praze}
 \newcommand{\fjfi}{Fakulta jaderná a fyzikálně inženýrská}
 \newcommand{\kdaiz}{Katedra dozimetrie a aplikace ionizujícího záření}
-\newcommand{\obor}{Radiologická fyzika}
-%\newcommand{\typprace}{Diplomová práce}
+\newcommand{\cvuten}{Czech Technical University in Prague}
+\newcommand{\fjfien}{Faculty of Nuclear Sciences and Physical Engineering}
+\newcommand{\kdaizen}{Department of Dosimetry and Application of Ionizing Radiation}
+
+% Studijní program a specializace patří na titulní list (MP ČVUT V05 čl. 11.2 a)
+% i na stranu s abstraktem. Přesné názvy najdete v KOS nebo v Bílé knize FJFI.
+% Programy KDAIZ: Jaderné inženýrství (specializace Aplikovaná fyzika ionizujícího záření,
+% Radioaktivita v životním prostředí), Radiologická technika, Radiologická fyzika,
+% Vyřazování jaderných zařízení z provozu.
+% Nemá-li váš program specializaci, nechte závorky prázdné: \newcommand{\specializace}{}
+\newcommand{\studijniprogram}{Jaderné inženýrství}
+\newcommand{\specializace}{Aplikovaná fyzika ionizujícího záření}
+% Anglické názvy (použijí se jen u práce psané anglicky):
+\newcommand{\studijniprogramen}{Official English name of the study programme}
+\newcommand{\specializaceen}{Official English name of the specialisation}
+
 \newcommand{\typprace}{Bakalářská práce}
+%\newcommand{\typprace}{Diplomová práce}
+%\newcommand{\typprace}{Výzkumný úkol}
+\newcommand{\typpraceen}{Bachelor's thesis}
+%\newcommand{\typpraceen}{Master's thesis}
+%\newcommand{\typpraceen}{Research project}
 
 \newcommand{\nazeven}{Title in English}        
 \newcommand{\nazevcz}{Název práce v češtině}     
-\newcommand{\autor}{Bc. Jméno Příjmení}           
-\newcommand{\rok}{2025/2026}               
+% Případný podnázev v jazyce práce, jinak nechte prázdné:
+\newcommand{\podnazev}{}
+\newcommand{\autor}{Jméno Příjmení}           
+% Rok vytvoření práce (povinný údaj na titulním listu, MP ČVUT V05 čl. 11.2 a):
+\newcommand{\rok}{2026}
+% Akademický rok je nepovinný; nechcete-li ho uvádět, nechte závorky prázdné:
+\newcommand{\akademickyrok}{2025/2026}
 \newcommand{\vedouci}{Ing. A B, Ph.D.}      
+% Nemáte-li konzultanta, nechte závorky prázdné: \newcommand{\konzultant}{}
 \newcommand{\konzultant}{Ing. X Y, Ph.D.}
 \newcommand{\pracoviste}{KDAIZ FJFI ČVUT v Praze, Břehová 7, 115\,19, Praha~1} 
 \newcommand{\pracovistek}{KDAIZ FJFI ČVUT v Praze, Břehová 7, 115\,19, Praha~1} 
@@ -109,9 +144,18 @@ Abstrakt v češtině. Krátký textový souhrn práce bez odkazů na literaturu
 \newcommand{\abstrEN}{\lipsum[1]
 }
 
+% Název a nadpis literatury v jazyce práce
+\ifanglicky
+  \newcommand{\nazevprace}{\nazeven}
+  \newcommand{\nazevliteratury}{References}
+\else
+  \newcommand{\nazevprace}{\nazevcz}
+  \newcommand{\nazevliteratury}{Literatura}
+\fi
+
 % Naplníme metadata PDF souboru
 \hypersetup{
-  pdftitle = {\nazevcz},
+  pdftitle = {\nazevprace},
   pdfauthor = {\autor},
   pdfkeywords = {\keywords},
   pdfsubject = {\typprace, KDAIZ FJFI ČVUT v Praze}
@@ -120,7 +164,7 @@ Abstrakt v češtině. Krátký textový souhrn práce bez odkazů na literaturu
 % \usepackage{xevlna}
 \usepackage{luavlna}
 
-\title{\nazevcz}
+\title{\nazevprace}
 \begin{document}
 
 % Přejmenování popisků
@@ -140,8 +184,8 @@ Abstrakt v češtině. Krátký textový souhrn práce bez odkazů na literaturu
 \include{diskuze}
 \include{zaver}
 
-\addcontentsline{toc}{chapter}{Literatura}
-\printbibliography
+% heading=bibintoc dá seznam do obsahu se správným číslem strany
+\printbibliography[heading=bibintoc,title={\nazevliteratury}]
 
 %\listoftables
 %\listoffigures
